@@ -1,0 +1,51 @@
+﻿@model DateMonthCalculationApplication.Models.Operation2Model
+
+@{
+    ViewData["Title"] = "Weekend Dates Finder";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+                <h2 class="text-center text-primary mb-4">Find All Weekends Between Two Dates</h2>
+
+                <form action="Operation2" method="post">
+                    <div class="form-group mb-3">
+                        <label for="startdate">Start Date:</label>
+                        <input id="startdate" name="startdate" type="date" class="form-control" required />
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="enddate">End Date:</label>
+                        <input id="enddate" name="enddate" type="date" class="form-control" required />
+                    </div>
+
+                    <div class="text-center">
+                        <input type="submit" value="Get Result" class="btn btn-primary px-4" />
+                    </div>
+                </form>
+
+                @if (Model?.OutputDate != null && Model.OutputDate.Any())
+                {
+                    <div class="mt-4">
+                        <h5 class="text-success">
+                            All Weekends from <strong>@Model.StartDate.ToString("dd-MM-yyyy")</strong>
+                            to <strong>@Model.EndDate.ToString("dd-MM-yyyy")</strong>:
+                        </h5>
+                        <ul class="list-group mt-2">
+                            @foreach (var date in Model.OutputDate)
+                            {
+                                <li class="list-group-item">@date.ToString("dd-MM-yyyy")</li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                <div class="mt-4 text-center">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-danger">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

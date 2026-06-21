@@ -1,0 +1,56 @@
+﻿@model DateMonthCalculationApplication.Models.Operation4Model
+
+<h1 class="mb-4 text-primary">Get First and Last Monday of Each Month Between Given Dates</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-5 col-sm-8">
+        <form asp-action="Operation4" method="post" class="border rounded p-4 shadow-sm bg-light">
+            <div class="mb-3">
+                <label for="startdate" class="form-label fw-semibold">Choose Start Date:</label>
+                <input class="form-control" id="startdate" name="startDate" type="date" required />
+            </div>
+            <div class="mb-3">
+                <label for="enddate" class="form-label fw-semibold">Choose End Date:</label>
+                <input class="form-control" id="enddate" name="endDate" type="date" required />
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Get Result</button>
+        </form>
+        <div class="mt-4 text-center">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-danger">← Back to Home</a>
+        </div>
+    </div>
+    
+</div>
+
+@if (Model?.OutputData != null && Model.OutputData.Any())
+{
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8 col-sm-10">
+            <h3 class="mb-3 text-success">
+                First and Last Mondays from <strong>@Model.StartDate.ToString("dd-MM-yyyy")</strong> to <strong>@Model.EndDate.ToString("dd-MM-yyyy")</strong>:
+            </h3>
+            <table class="table table-bordered table-striped table-hover shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Month</th>
+                        <th>First Monday</th>
+                        <th>Last Monday</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OutputData)
+                    {
+                        <tr>
+                            <td>@item.MonthName</td>
+                            <td>@item.FirstMonday.ToString("dddd, dd MMMM yyyy")</td>
+                            <td>@item.LastMonday.ToString("dddd, dd MMMM yyyy")</td>
+                        </tr>
+                    }
+
+                </tbody>
+
+                
+            </table>
+        </div>
+    </div>
+}

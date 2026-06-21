@@ -1,0 +1,43 @@
+﻿@model DateMonthCalculationApplication.Models.Operation1Model
+
+@{
+    ViewData["Title"] = "Next 10 Thursdays";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+                <h2 class="text-center text-primary mb-4">Next 10 Thursdays Calculator</h2>
+
+                <form action="Operation1" method="post">
+                    <div class="form-group mb-3">
+                        <label for="date" class="form-label">Choose a Date:</label>
+                        <input id="date" name="date" type="date" class="form-control" required />
+                    </div>
+
+                    <div class="text-center">
+                        <input type="submit" value="Get Result" class="btn btn-primary px-4" />
+                    </div>
+                </form>
+
+                @if (Model?.OutputDate != null && Model.OutputDate.Any())
+                {
+                    <div class="mt-4">
+                        <h5 class="text-success">Next 10 Thursdays from <strong>@Model.InputDate.ToString("dd-MM-yyyy")</strong>:</h5>
+                        <ul class="list-group mt-2">
+                            @foreach (var date in Model.OutputDate)
+                            {
+                                <li class="list-group-item">@date.ToString("dd-MM-yyyy")</li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                <div class="mt-4 text-center">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-danger">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
